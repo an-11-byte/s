@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sachu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --bg: #0e0608;
+    --surface: #1a0c10;
+    --rose: #c0445a;
+    --rose-light: #e8788a;
+    --blush: #f2c4cc;
+    --gold: #d4a843;
+    --gold-light: #f0cc78;
+    --cream: #fdf6f0;
+    --text: #f5e8ea;
+    --text-muted: #b89498;
+    --border: rgba(192,68,90,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(14,6,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose-light); }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-muted); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; flex-direction: column; gap: 0;
+    position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+    background: rgba(14,6,8,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--text-muted); text-decoration: none;
+    padding: 1rem 2.5rem;
+    font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s, background 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--rose-light); background: rgba(192,68,90,0.06); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ── SECTIONS ── */
+  section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+
+  /* ── HERO ── */
+  #home {
+    background: radial-gradient(ellipse at 60% 40%, #3a0d1a 0%, #1a0508 45%, #0e0608 100%);
+    flex-direction: column;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hearts-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .float-heart {
+    position: absolute;
+    color: rgba(192,68,90,0.12);
+    font-size: 1.4rem;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(30deg); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    color: var(--gold);
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.3s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.6s ease forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose-light);
+  }
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    font-style: italic;
+    color: var(--blush);
+    margin-top: 1.5rem;
+    max-width: 480px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.9s ease forwards;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeSlideUp 1s 1.2s ease forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.4rem;
+    background: transparent;
+    border: 1px solid var(--rose);
+    color: var(--rose-light);
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+    border-radius: 0;
+  }
+  .btn-primary:hover {
+    background: var(--rose);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bobble 2.5s ease-in-out infinite;
+    opacity: 0;
+    animation: bobble 2.5s 2s ease-in-out infinite, fadeSlideUp 1s 2s ease forwards;
+  }
+  .scroll-hint svg { width: 18px; opacity: 0.5; }
+
+  @keyframes bobble {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── APOLOGY ── */
+  #apology {
+    background: var(--surface);
+    padding: 6rem 2rem;
+    align-items: flex-start;
+  }
+  .apology-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 700px) {
+    .apology-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  .apology-art {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: radial-gradient(ellipse at 50% 60%, #3a0d1a 0%, #1a0508 100%);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .apology-art-inner {
+    font-size: 6rem;
+    animation: heartbeat 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(192,68,90,0.5));
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    56% { transform: scale(1); }
+  }
+  .apology-art-quote {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--blush);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .apology-text-section { display: flex; flex-direction: column; gap: 1.4rem; }
+  .section-eyebrow {
+    font-family: 'Caveat', cursive;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--cream);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--rose-light); }
+  .apology-body {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--blush);
+    font-style: italic;
+  }
+  .apology-body p + p { margin-top: 1rem; }
+  .apology-signature {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-top: 0.5rem;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 0.8rem 0;
+    border-left: 1px solid var(--border);
+    padding-left: 1.4rem;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 1.1rem;
+    width: 8px; height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(192,68,90,0.5);
+  }
+  .tl-item:last-child::before { background: var(--gold); box-shadow: 0 0 8px rgba(212,168,67,0.6); }
+  .tl-date { font-family: 'Caveat', cursive; color: var(--gold); font-size: 0.85rem; min-width: 80px; margin-top: 0.1rem; }
+  .tl-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+  .tl-text strong { color: var(--blush); font-weight: 600; }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    width: 100%; display: flex; align-items: center; justify-content: center;
+    gap: 1rem; padding: 1rem 0;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .section-divider span { color: var(--rose); font-size: 0.9rem; opacity: 0.7; }
+
+  /* ── GAME ── */
+  #game {
+    background: radial-gradient(ellipse at 30% 70%, #2a0812 0%, #0e0608 100%);
+    padding: 6rem 2rem;
+    flex-direction: column;
+  }
+  .game-inner { max-width: 560px; width: 100%; text-align: center; }
+  .game-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .game-sub {
+    font-family: 'Caveat', cursive;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+  }
+  .game-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .game-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    border: none; cursor: pointer;
+    border-radius: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .game-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .game-btn:active { transform: scale(0.97); }
+  .btn-yes {
+    background: var(--rose);
+    color: var(--cream);
+  }
+  .btn-yes:hover { background: var(--rose-light); }
+  .btn-no {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+  }
+  .btn-no:hover { border-color: var(--blush); color: var(--blush); }
+
+  /* success */
+  #success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    animation: fadeSlideUp 0.6s ease forwards;
+  }
+  .success-emoji { font-size: 5rem; animation: heartbeat 1.8s ease-in-out infinite; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--rose-light);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .success-msg {
+    font-size: 1rem;
+    color: var(--blush);
+    text-align: center;
+    max-width: 380px;
+    line-height: 1.8;
+    font-style: italic;
+  }
+  .btn-replay {
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.8rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Lora', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn-replay:hover { background: var(--gold); color: var(--bg); }
+
+  /* mini game */
+  #mini-game {
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    animation: fadeSlideUp 0.5s ease forwards;
+    width: 100%;
+  }
+  .mini-title {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    text-align: center;
+  }
+  .mini-options { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+  .mini-option {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.85rem 1.2rem;
+    border: 1px solid var(--border);
+    background: rgba(192,68,90,0.04);
+    cursor: pointer;
+    color: var(--blush);
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    transition: border-color 0.25s, background 0.25s;
+    text-align: left;
+  }
+  .mini-option:hover { border-color: var(--rose-light); background: rgba(192,68,90,0.1); }
+  .mini-option.selected { border-color: var(--rose); background: rgba(192,68,90,0.18); color: var(--cream); }
+  .mini-option-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .btn-mini-submit {
+    padding: 0.85rem 2rem;
+    background: var(--rose);
+    border: none;
+    color: var(--cream);
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-mini-submit.active { opacity: 1; pointer-events: auto; }
+  .btn-mini-submit.active:hover { background: var(--rose-light); transform: translateY(-2px); }
+
+  /* shake animation for No */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  .shake { animation: shake 0.5s ease; }
+
+  /* ── GALLERY ── */
+  #gallery {
+    background: var(--surface);
+    padding: 6rem 2rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gallery-inner { max-width: 900px; width: 100%; }
+  .gallery-header { text-align: center; margin-bottom: 3rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .gallery-card {
+    position: relative;
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse at 50% 50%, #2a0a12 0%, #160608 100%);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-card:hover { transform: scale(1.03); box-shadow: 0 12px 36px rgba(192,68,90,0.2); }
+  .gallery-card-inner {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.6rem; padding: 1rem; text-align: center;
+  }
+  .gallery-card-emoji { font-size: 2.4rem; }
+  .gallery-card-note {
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    color: var(--blush);
+    line-height: 1.4;
+  }
+  .gallery-card:hover .gallery-card-note { color: var(--cream); }
+
+  /* sticky notes section */
+  .notes-section { margin-top: 4rem; }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .sticky-note {
+    background: linear-gradient(135deg, #fdf0e0 0%, #fce4b0 100%);
+    padding: 1.2rem;
+    position: relative;
+    transform: rotate(var(--rot));
+    transition: transform 0.3s;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.4);
+  }
+  .sticky-note:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+  .sticky-note-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: #3a2a1a;
+    line-height: 1.5;
+  }
+  .sticky-note-from {
+    margin-top: 0.7rem;
+    font-family: 'Caveat', cursive;
+    font-size: 0.8rem;
+    color: #7a5a3a;
+    text-align: right;
+  }
+
+  /* ── SURPRISE EASTER EGG ── */
+  #surprise-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 50;
+    width: 52px; height: 52px;
+    background: var(--rose);
+    border: none; border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(192,68,90,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse-btn 3s ease-in-out infinite;
+  }
+  #surprise-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 28px rgba(192,68,90,0.7);
+  }
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 4px 20px rgba(192,68,90,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(192,68,90,0.8); }
+  }
+
+  /* Modal */
+  #modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  #modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    max-width: 440px; width: 100%;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+    animation: fadeSlideUp 0.4s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.2rem;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.3rem; cursor: pointer;
+    transition: color 0.3s;
+  }
+  .modal-close:hover { color: var(--rose-light); }
+  .modal-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; font-style: italic;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .modal-body {
+    font-size: 0.95rem; line-height: 1.85;
+    color: var(--blush); font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+  footer span { color: var(--rose-light); }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">For Sachu ❤</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#apology">My Apology</a></li>
+    <li><a href="#game">The Question</a></li>
+    <li><a href="#gallery">Memories</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#apology" onclick="closeMenu()">My Apology</a>
+  <a href="#game" onclick="closeMenu()">The Question</a>
+  <a href="#gallery" onclick="closeMenu()">Memories</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <p class="hero-eyebrow">A message from my heart ✦</p>
+  <h1 class="hero-title">Dear <em>Sachu,</em><br>I Love You.</h1>
+  <p class="hero-sub">I made a mistake and I'm truly sorry. You deserve every beautiful thing in this world — and I want to spend forever making it right.</p>
+  <div class="hero-cta">
+    <a href="#apology" class="btn-primary">Read My Apology →</a>
+  </div>
+
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- APOLOGY -->
+<section id="apology">
+  <div class="apology-inner">
+    <div class="apology-art">
+      <div>
+        <div class="apology-art-inner">🌹</div>
+        <div class="apology-art-quote">"You are my heart<br>walking outside my body."</div>
+      </div>
+    </div>
+
+    <div class="apology-text-section">
+      <p class="section-eyebrow">A letter for you</p>
+      <h2 class="section-title">I'm Sorry,<br><em>Sachi.</em></h2>
+
+      <div class="apology-body">
+        <p>I was wrong. There are no words to adequately describe how sorry I am for hurting you — but I will spend every day proving it through my actions, not just my words.</p>
+        <p>You are the most important person in my world. Your laugh, your kindness, the way you care so deeply — you make everything brighter. And I took that for granted. I won't do it again.</p>
+        <p>You deserve patience, love, and someone who chooses you every single day. I choose you. Always, Sachu.</p>
+      </div>
+
+      <div class="apology-signature">— With all my love 💕</div>
+
+      <div class="section-divider"><span>✦</span></div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-date">The beginning</span>
+          <p class="tl-text"><strong>The day I met you</strong> — I knew you were someone I never wanted to lose.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">Every day since</span>
+          <p class="tl-text"><strong>You've shown me</strong> what it means to be loved unconditionally.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">Recently</span>
+          <p class="tl-text"><strong>I let you down.</strong> And I hate that I caused you pain.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">Today</span>
+          <p class="tl-text"><strong>I'm here, Sachu,</strong> asking for your forgiveness and promising to do better — every single day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game">
+  <div class="game-inner">
+
+    <!-- Main question -->
+    <div id="game-prompt">
+      <p class="game-question">"Can you love me, Sachu?"</p>
+      <p class="game-sub">Answer honestly — I can take it 🥺</p>
+      <div class="game-buttons">
+        <button class="game-btn btn-yes" id="yes-btn" onclick="handleYes()">Yes ❤️</button>
+        <button class="game-btn btn-no" id="no-btn" onclick="handleNo()">Not yet 😢</button>
+      </div>
+    </div>
+
+    <!-- Success screen -->
+    <div id="success-screen">
+      <div class="success-emoji">💖</div>
+      <p class="success-title">You just made me<br>the happiest person alive.</p>
+      <p class="success-msg">Sachi, I love you more than you'll ever know. Thank you for giving me another chance. I won't waste it.</p>
+      <button class="btn-replay" onclick="resetGame()">Play Again ↺</button>
+    </div>
+
+    <!-- Mini game -->
+    <div id="mini-game">
+      <p class="mini-title">Okay… let me try to win your heart 💝</p>
+      <p style="font-style:italic;color:var(--text-muted);font-size:0.9rem;text-align:center;margin-top:-0.5rem;">Pick what I mean to you (any answer is okay):</p>
+      <div class="mini-options" id="miniOptions">
+        <button class="mini-option" onclick="selectOption(this)">
+          <span class="mini-option-icon">🌅</span>
+          You are my favourite part of every single day.
+        </button>
+        <button class="mini-option" onclick="selectOption(this)">
+          <span class="mini-option-icon">🌙</span>
+          You make everything feel a little lighter.
+        </button>
+        <button class="mini-option" onclick="selectOption(this)">
+          <span class="mini-option-icon">🌹</span>
+          You are irreplaceable — and deep down you know it.
+        </button>
+        <button class="mini-option" onclick="selectOption(this)">
+          <span class="mini-option-icon">✨</span>
+          All of the above, and then some.
+        </button>
+      </div>
+      <button class="btn-mini-submit" id="miniSubmit" onclick="handleMiniSubmit()">That's you, Sachu →</button>
+      <button style="background:none;border:none;color:var(--text-muted);font-size:0.8rem;cursor:pointer;margin-top:-0.5rem;text-decoration:underline;" onclick="resetGame()">← Go back</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <p class="section-eyebrow">Everything I adore about you</p>
+      <h2 class="section-title">Reasons I <em>love</em> Sachi</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">😊</div>
+          <p class="gallery-card-note">Your smile can fix any bad day — instantly.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">💬</div>
+          <p class="gallery-card-note">The way you talk about things you love. Pure magic.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">🌟</div>
+          <p class="gallery-card-note">You make ordinary moments feel extraordinary.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">🤗</div>
+          <p class="gallery-card-note">Your hugs feel like home. No exaggeration.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">💡</div>
+          <p class="gallery-card-note">Your mind is one of the most beautiful things about you.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">
+          <div class="gallery-card-emoji">🌸</div>
+          <p class="gallery-card-note">You are soft and strong at the same time. I admire that.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes-section">
+      <div class="section-divider"><span>✦</span></div>
+      <p class="section-eyebrow" style="text-align:center;margin-top:1rem;">Notes for you</p>
+
+      <div class="notes-grid">
+        <div class="sticky-note" style="--rot: -2deg;">
+          <p class="sticky-note-text">You deserve to be someone's first thought in the morning. You are mine, Sachu.</p>
+          <p class="sticky-note-from">— always 💛</p>
+        </div>
+        <div class="sticky-note" style="--rot: 1.5deg;">
+          <p class="sticky-note-text">Loving you is the easiest and best decision I have ever made.</p>
+          <p class="sticky-note-from">— yours ❤</p>
+        </div>
+        <div class="sticky-note" style="--rot: -1deg;">
+          <p class="sticky-note-text">I'm sorry for the clouds. I'll work every day to bring you sunshine.</p>
+          <p class="sticky-note-from">— truly sorry 🌸</p>
+        </div>
+        <div class="sticky-note" style="--rot: 2.5deg;">
+          <p class="sticky-note-text">No matter what, you will always have my whole heart.</p>
+          <p class="sticky-note-from">— forever 💖</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made with <span>❤️</span> just for Sachu — my favourite person in the world.
+</footer>
+
+<!-- SURPRISE BUTTON -->
+<button id="surprise-btn" aria-label="Secret surprise" onclick="openModal()">✨</button>
+
+<!-- MODAL -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Secret message">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-emoji">💌</div>
+    <h3 class="modal-title">A secret, just for you.</h3>
+    <p class="modal-body">Sachu, if you are reading this — it means I cared enough to build something just for you. You are not just loved. You are <em>cherished</em>. Every single day. I'm sorry I made you doubt that, even for a moment. You are my forever.</p>
+  </div>
+</div>
+
+<script>
+  // ── FLOATING HEARTS ──
+  (function spawnHearts() {
+    const container = document.getElementById('heartsBg');
+    const emojis = ['❤️', '💕', '🌹', '💖', '✨'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-heart';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 12) + 's';
+      el.style.animationDelay = (Math.random() * 14) + 's';
+      el.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+      container.appendChild(el);
+    }
+  })();
+
+  // ── NAV ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── GAME ──
+  function handleYes() {
+    document.getElementById('game-prompt').style.display = 'none';
+    const s = document.getElementById('success-screen');
+    s.style.display = 'flex';
+    fireConfetti();
+  }
+
+  function handleNo() {
+    const btn = document.getElementById('no-btn');
+    btn.classList.add('shake');
+    setTimeout(() => btn.classList.remove('shake'), 500);
+    document.getElementById('game-prompt').style.display = 'none';
+    document.getElementById('mini-game').style.display = 'flex';
+  }
+
+  function selectOption(el) {
+    document.querySelectorAll('.mini-option').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    const submit = document.getElementById('miniSubmit');
+    submit.classList.add('active');
+  }
+
+  function handleMiniSubmit() {
+    document.getElementById('mini-game').style.display = 'none';
+    const s = document.getElementById('success-screen');
+    s.style.display = 'flex';
+    fireConfetti();
+  }
+
+  function resetGame() {
+    document.getElementById('success-screen').style.display = 'none';
+    document.getElementById('mini-game').style.display = 'none';
+    document.querySelectorAll('.mini-option').forEach(b => b.classList.remove('selected'));
+    document.getElementById('miniSubmit').classList.remove('active');
+    document.getElementById('game-prompt').style.display = 'block';
+  }
+
+  function fireConfetti() {
+    const colors = ['#c0445a', '#e8788a', '#d4a843', '#f2c4cc', '#fdf6f0'];
+    const defaults = { spread: 70, ticks: 100, gravity: 1, decay: 0.94, startVelocity: 30, colors };
+
+    confetti({ ...defaults, particleCount: 80, origin: { x: 0.2, y: 0.5 } });
+    setTimeout(() => confetti({ ...defaults, particleCount: 80, origin: { x: 0.8, y: 0.5 } }), 200);
+    setTimeout(() => confetti({ ...defaults, particleCount: 60, origin: { x: 0.5, y: 0.3 }, shapes: ['circle'] }), 400);
+
+    // Heart shapes via emoji canvas
+    const heart = confetti.shapeFromText({ text: '❤️', scalar: 2 });
+    confetti({ ...defaults, particleCount: 30, origin: { x: 0.5, y: 0.5 }, shapes: [heart], scalar: 2 });
+  }
+
+  // ── MODAL ──
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    fireConfetti();
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
